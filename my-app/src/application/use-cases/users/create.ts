@@ -1,4 +1,4 @@
-import { type IUserRepository } from "../../repositories/users/index";
+import { type IUserRepository } from "../../repositories/users";
 import { type CreateUserInput } from "../../../entities/User";
 import { type User } from "../../../entities/User";
 

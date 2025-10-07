@@ -1,6 +1,6 @@
 import { prisma } from '../../prisma';
-import type { IUserRepository } from '../../../application/repositories/users';
 import type { User, CreateUserInput } from '../../../entities/User';
+import { type IUserRepository } from '../../../application/repositories/users';
 
 export const userRepository: IUserRepository = {
   create: async (data: CreateUserInput): Promise<User> => {

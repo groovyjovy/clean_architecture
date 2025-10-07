@@ -1,18 +1,13 @@
 import { type CreateUserUseCase } from "../../../application/use-cases/users/create";
-import {type Context } from "hono";
-import { type RouteHandler } from "@hono/zod-openapi";
-import {createUser} from "../../../routes/users";
+import { type CreateUserInput } from "../../../entities/User";
 
-export const userController = (
-  useCase: CreateUserUseCase
-) => ({
-  create: (async (c) => {
-    const data = c.req.valid("json")
-    const user = await useCase.execute(data);
-    return c.json({
+  export const userController = (useCase: CreateUserUseCase) => ({
+    create: async (input: CreateUserInput) => {
+      const user = await useCase.execute(input);
+      return {
         id: user.id,
         name: user.name,
         createdAt: user.createdAt,
-    }, 201);
-  }) satisfies RouteHandler<typeof createUser>
-});
+      };
+    }
+  });
